@@ -4,15 +4,17 @@
  */
 package mx.fi.patrones.creacional.builder;
 
+import mx.fi.patrones.creacional.fm.FactoryCasaBuilder;
+import mx.fi.patrones.creacional.fm.TipoBuilder;
+
 /**
  *
  * @author jcs
  */
 public class Cliente {
     public static void main(String[] args) {
-        //ICasaBuilder builder = new CasaModernaBuilder();
-        ICasaBuilder builder = new CasaContemporaneaBuilder();
         
+        ICasaBuilder builder = FactoryCasaBuilder.getCasaBuilderInstace(TipoBuilder.MODERNO);
         
         Arquitecto arq = new Arquitecto();
         Casa casa = arq.construirCasa(builder);
