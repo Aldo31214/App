@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>TODO - Iniciar sesión</title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<h:body>
+<div class="page-center">
+    <div class="card auth-card">
+        <h1>TODO App</h1><p class="muted">Inicia sesión para administrar tus tareas.</p>
+        <h:form>
+            <h:messages styleClass="messages"/>
+            <div class="field"><h:outputLabel for="username" value="Usuario"/><h:inputText id="username" value="#{loginController.username}" required="true"/></div>
+            <div class="field"><h:outputLabel for="password" value="Contraseña"/><h:inputSecret id="password" value="#{loginController.password}" required="true"/></div>
+            <h:commandButton value="Iniciar sesión" action="#{loginController.login}" styleClass="primary full"/>
+        </h:form>
+        <p class="auth-link">¿No tienes cuenta? <h:link value="Regístrate" outcome="register"/></p>
+    </div>
+</div>
+</h:body>
+</html>

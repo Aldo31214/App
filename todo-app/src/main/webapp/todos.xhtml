@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>TODO - Mis tareas</title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<f:metadata><f:viewAction action="#{sessionController.requireLogin}" onPostback="false"/></f:metadata>
+<h:body>
+<div class="container">
+    <header class="topbar">
+        <div><strong>TODO App</strong><span class="welcome">Hola, #{sessionController.currentUser.nombre}</span></div>
+        <h:form><h:commandButton value="Cerrar sesión" action="#{sessionController.logout}" styleClass="link-button"/></h:form>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Nueva tarea</h2>
+            <h:form>
+                <div class="new-todo">
+                    <h:inputText value="#{todoController.nuevaDescripcion}" maxlength="500" required="true" styleClass="input-grow"/>
+                    <h:commandButton value="Agregar" action="#{todoController.agregar}" styleClass="primary"/>
+                </div>
+                <h:messages styleClass="messages"/>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <div class="section-title"><h2>Pendientes</h2><span class="badge">#{todoController.pendientes.size()}</span></div>
+            <h:form>
+                <h:dataTable value="#{todoController.pendientes}" var="todo" styleClass="todo-table" rendered="#{not empty todoController.pendientes}">
+                    <h:column>
+                        <f:facet name="header">Atender</f:facet>
+                        <h:selectBooleanCheckbox value="#{todoController.checks[todo.id]}">
+                            <f:attribute name="todo" value="#{todo}"/><f:ajax listener="#{todoController.atender}" render="@form"/>
+                        </h:selectBooleanCheckbox>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Descripción</f:facet>
+                        <h:panelGroup rendered="#{todoController.editandoId ne todo.id}">
+                            <h:outputText value="#{todo.descripcion}"/>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{todoController.editandoId eq todo.id}">
+                            <h:inputText value="#{todoController.descripcionEdicion}" maxlength="500" styleClass="input-grow"/>
+                            <h:commandButton value="Guardar" action="#{todoController.guardarEdicion}" styleClass="small primary"/>
+                            <h:commandButton value="Cancelar" action="#{todoController.cancelarEdicion}" immediate="true" styleClass="small"/>
+                        </h:panelGroup>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Creada</f:facet>
+                        <h:outputText value="#{todo.fechaCreacion}"><f:convertDateTime type="localDateTime" pattern="dd/MM/yyyy HH:mm"/></h:outputText>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Acciones</f:facet>
+                        <h:commandButton value="Editar" action="#{todoController.iniciarEdicion(todo)}" styleClass="small"/>
+                        <h:commandButton value="Eliminar" action="#{todoController.eliminar(todo)}" styleClass="small danger" onclick="return confirm('¿Deseas eliminar esta tarea?');"/>
+                    </h:column>
+                </h:dataTable>
+                <h:panelGroup rendered="#{empty todoController.pendientes}" styleClass="empty">No hay tareas pendientes.</h:panelGroup>
+            </h:form>
+        </section>
+
+        <section class="card">
+            <div class="section-title"><h2>Atendidas</h2><span class="badge success">#{todoController.atendidas.size()}</span></div>
+            <h:form>
+                <h:dataTable value="#{todoController.atendidas}" var="todo" styleClass="todo-table completed-table" rendered="#{not empty todoController.atendidas}">
+                    <h:column>
+                        <f:facet name="header">Estado</f:facet>
+                        <h:selectBooleanCheckbox value="#{todoController.checks[todo.id]}">
+                            <f:attribute name="todo" value="#{todo}"/><f:ajax listener="#{todoController.reabrir}" render="@form"/>
+                        </h:selectBooleanCheckbox>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Descripción</f:facet>
+                        <h:outputText value="#{todo.descripcion}" styleClass="done-text"/>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Fecha de atención</f:facet>
+                        <h:outputText value="#{todo.fechaAtencion}"><f:convertDateTime type="localDateTime" pattern="dd/MM/yyyy HH:mm"/></h:outputText>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Acciones</f:facet>
+                        <h:commandButton value="Eliminar" action="#{todoController.eliminar(todo)}" styleClass="small danger" onclick="return confirm('¿Deseas eliminar esta tarea?');"/>
+                    </h:column>
+                </h:dataTable>
+                <h:panelGroup rendered="#{empty todoController.atendidas}" styleClass="empty">Aún no hay tareas atendidas.</h:panelGroup>
+            </h:form>
+        </section>
+    </main>
+</div>
+</h:body>
+</html>

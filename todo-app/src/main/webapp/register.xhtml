@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>TODO - Registro</title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+<h:body>
+<div class="page-center">
+    <div class="card auth-card">
+        <h1>Crear cuenta</h1><p class="muted">La contraseña se almacena como hash BCrypt, nunca en texto plano.</p>
+        <h:form>
+            <h:messages styleClass="messages"/>
+            <div class="field"><h:outputLabel for="nombre" value="Nombre"/><h:inputText id="nombre" value="#{registerController.nombre}" required="true"/></div>
+            <div class="field"><h:outputLabel for="username" value="Usuario"/><h:inputText id="username" value="#{registerController.username}" required="true"/></div>
+            <div class="field"><h:outputLabel for="password" value="Contraseña (mínimo 8)"/><h:inputSecret id="password" value="#{registerController.password}" required="true"/></div>
+            <div class="field"><h:outputLabel for="confirm" value="Confirmar contraseña"/><h:inputSecret id="confirm" value="#{registerController.confirmPassword}" required="true"/></div>
+            <h:commandButton value="Crear cuenta" action="#{registerController.register}" styleClass="primary full"/>
+        </h:form>
+        <p class="auth-link"><h:link value="Volver al inicio de sesión" outcome="login"/></p>
+    </div>
+</div>
+</h:body>
+</html>

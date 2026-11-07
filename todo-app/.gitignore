@@ -1,0 +1,6 @@
+target/
+.DS_Store
+*.log
+nbproject/private/
+.idea/
+.vscode/
