@@ -5,6 +5,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
+import java.util.List;
 
 import java.util.Optional;
 
@@ -12,6 +14,25 @@ import java.util.Optional;
 public class UserRepository {
     @PersistenceContext(unitName = "todoPU")
     private EntityManager em;
+    
+    
+    public List<User> findAll(){
+        //Query qry = em.createQuery("SELECT u FROM User u"); //JPQJ : Java Persistence Query Language
+        
+        //Query qrySql = em.createNativeQuery("SELECT * FROM usuarios u");
+        Query qry = em.createNamedQuery("User.findAll");
+        
+        
+        return qry.getResultList();
+    }
+    
+    
+    public User findById(Long id){
+        //Query qry = em.createQuery("SELECT u FROM User u WHERE u.id = :id");
+        
+        return em.find(User.class, id);
+    }
+    
 
     public Optional<User> findByUsername(String username) {
         try {
