@@ -26,14 +26,13 @@ import lombok.Setter;
 //@Getter
 public class UserController implements Serializable{
     
-    private List<User> users = new ArrayList();
+    private List<User> users;
 
     @Inject
     private UserService service;
     
     @PostConstruct
     private void init(){
-        System.out.println("@@@ users: " + users.size());
         users = service.getAllUsers();
     }
 
