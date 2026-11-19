@@ -8,18 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "usuarios", uniqueConstraints = @UniqueConstraint(name = "uk_usuarios_username", columnNames = "username"))
-@Getter 
-@Setter 
-@NoArgsConstructor 
-@AllArgsConstructor 
-@Builder
-
-@NamedQueries(
-        {
-        @NamedQuery(name="User.findAll", query="SELECT u FROM User u")
-        }
-)
-
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class User implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

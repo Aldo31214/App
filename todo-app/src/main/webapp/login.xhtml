@@ -1,21 +1,37 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core">
+<f:view locale="#{localeController.locale}">
+<html>
 <h:head>
-    <title>TODO - Iniciar sesión</title>
+    <title>#{msg['app.title']} - #{msg['login.title']}</title>
     <h:outputStylesheet library="css" name="app.css"/>
 </h:head>
 <h:body>
 <div class="page-center">
     <div class="card auth-card">
-        <h1>TODO App</h1><p class="muted">Inicia sesión para administrar tus tareas.</p>
+        <h:form styleClass="language-form">
+            <h:outputLabel for="language" value="#{msg['language.label']}"/>
+            <h:selectOneMenu id="language" value="#{localeController.language}">
+                <f:selectItem itemValue="es" itemLabel="#{msg['language.spanish']}"/>
+                <f:selectItem itemValue="en" itemLabel="#{msg['language.english']}"/>
+                <f:selectItem itemValue="fr" itemLabel="#{msg['language.french']}"/>
+            </h:selectOneMenu>
+            <h:commandButton value="#{msg['language.apply']}" action="#{localeController.changeLanguage}" styleClass="small"/>
+        </h:form>
+        <h1>#{msg['app.title']}</h1>
+        <p class="muted">#{msg['login.subtitle']}</p>
         <h:form>
             <h:messages styleClass="messages"/>
-            <div class="field"><h:outputLabel for="username" value="Usuario"/><h:inputText id="username" value="#{loginController.username}" required="true"/></div>
-            <div class="field"><h:outputLabel for="password" value="Contraseña"/><h:inputSecret id="password" value="#{loginController.password}" required="true"/></div>
-            <h:commandButton value="Iniciar sesión" action="#{loginController.login}" styleClass="primary full"/>
+            <div class="field"><h:outputLabel for="username" value="#{msg['login.username']}"/><h:inputText id="username" value="#{loginController.username}" required="true"/></div>
+            <div class="field"><h:outputLabel for="password" value="#{msg['login.password']}"/><h:inputSecret id="password" value="#{loginController.password}" required="true"/></div>
+            <h:commandButton value="#{msg['login.submit']}" action="#{loginController.login}" styleClass="primary full"/>
         </h:form>
-        <p class="auth-link">¿No tienes cuenta? <h:link value="Regístrate" outcome="register"/></p>
+        <p class="auth-link">#{msg['login.noAccount']} <h:link value="#{msg['login.register']}" outcome="register"/></p>
     </div>
 </div>
 </h:body>
 </html>
+</f:view>
+</ui:composition>

@@ -63,4 +63,41 @@ class AuthServiceTest {
 
         assertTrue(service.authenticate("jcs", "No").isEmpty());
     }
+
+    @Test
+    void registerRechazaDatosInvalidos() {
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> service.register(null, "Nombre", "password1")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.register("   ", "Nombre", "password1")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.register("ana", null, "password1")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.register("ana", "   ", "password1")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.register("ana", "Nombre", null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.register("ana", "Nombre", "1234567"))
+        );
+        verifyNoInteractions(repository, passwordService);
+    }
+
+    @Test
+    void registerRecortaNombreAntesDeGuardar() {
+        when(repository.findByUsername("ana")).thenReturn(Optional.empty());
+        when(passwordService.hash("password1")).thenReturn("hash");
+        when(repository.save(any(User.class))).thenAnswer(inv -> inv.getArgument(0));
+        User result = service.register(" ANA ", " Ana Pérez ", "password1");
+        assertEquals("Ana Pérez", result.getNombre());
+        assertEquals("ana", result.getUsername());
+    }
+
+    @Test
+    void authenticateRechazaParametrosNulosSinConsultarRepositorio() {
+        assertTrue(service.authenticate(null, "password").isEmpty());
+        assertTrue(service.authenticate("ana", null).isEmpty());
+        verifyNoInteractions(repository, passwordService);
+    }
+
+    @Test
+    void authenticateRechazaUsuarioInexistente() {
+        when(repository.findByUsername("nadie")).thenReturn(Optional.empty());
+        assertTrue(service.authenticate("NADIE", "password").isEmpty());
+        verifyNoInteractions(passwordService);
+    }
 }

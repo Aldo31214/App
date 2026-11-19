@@ -53,3 +53,16 @@ La aplicación espera que Payara tenga configurado el recurso JNDI `jdbc/TodoDS`
 ## Seguridad
 
 No agregues contraseñas, archivos `.env`, credenciales locales ni artefactos generados al repositorio. Usa los valores locales definidos en el `.env` del repositorio de infraestructura.
+
+
+## Pipeline CI/CD
+
+El `Jenkinsfile` de la raíz define el pipeline. Jenkins obtiene este repositorio
+desde GitHub, ejecuta Maven (`clean verify`), publica pruebas, ejecuta Semgrep
+SAST y, en `main`, analiza con SonarQube y despliega el WAR en Payara. La
+configuración de Jenkins y SonarQube está documentada en
+`todo-app-infra/docs/CI-CD.md`.
+
+## Internacionalización (i18n)
+
+La aplicación incluye interfaz en español (predeterminado), inglés y francés. La configuración y los pasos para añadir idiomas se documentan en [`docs/INTERNACIONALIZACION.md`](docs/INTERNACIONALIZACION.md). Los bundles están en `src/main/resources/com/example/todo/i18n/` y el selector de idioma está disponible en login, registro y tareas.

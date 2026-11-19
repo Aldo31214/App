@@ -14,7 +14,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
         <jakartaee.version>10.0.0</jakartaee.version>
-        <lombok.version>1.18.48</lombok.version>
+        <lombok.version>1.18.42</lombok.version>
         <slf4j.version>2.0.17</slf4j.version>
         <jbcrypt.version>0.4</jbcrypt.version>
         <mysql.version>9.4.0</mysql.version>
@@ -140,14 +140,18 @@
                                 <rule>
                                     <element>BUNDLE</element>
                                     <includes>
-                                        <include>com/example/todo/service/**</include>
-                                        <include>com/example/todo/security/**</include>
+                                        <include>com/example/todo/**</include>
                                     </includes>
                                     <limits>
                                         <limit>
                                             <counter>LINE</counter>
                                             <value>COVEREDRATIO</value>
-                                            <minimum>0.80</minimum>
+                                            <minimum>1.00</minimum>
+                                        </limit>
+                                        <limit>
+                                            <counter>BRANCH</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>1.00</minimum>
                                         </limit>
                                     </limits>
                                 </rule>

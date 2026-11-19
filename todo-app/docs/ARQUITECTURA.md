@@ -45,14 +45,3 @@ Las operaciones de TODO usan el identificador del usuario autenticado. Los repos
 ## Credenciales y transacciones
 
 La tabla `usuarios` guarda el hash BCrypt, no la contraseña original. La unidad `todoPU` usa transacciones JTA administradas por Payara y referencia `jdbc/TodoDS`; `persistence.xml` no contiene credenciales JDBC.
-
-
-
-##########
-## ====== Reset environment ======
-
-docker compose down -v --remove-orphans
-
-- Reconstruir la imagen de Payara
-docker compose build --no-cache
-

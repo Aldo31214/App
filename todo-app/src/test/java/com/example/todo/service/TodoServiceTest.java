@@ -102,4 +102,65 @@ class TodoServiceTest {
         assertTrue(service.pendientes(7L).isEmpty());
         assertTrue(service.atendidas(7L).isEmpty());
     }
+
+    @Test
+    void crearRechazaDescripcionNulaYMayorA500() {
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> service.crear(user, null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.crear(user, "x".repeat(501)))
+        );
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void editarRechazaDescripcionInvalidaAntesDeConsultar() {
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> service.editar(1L, 7L, null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.editar(1L, 7L, "  ")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.editar(1L, 7L, "x".repeat(501)))
+        );
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void operacionesPropietariasRechazanIdsNulos() {
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> service.editar(null, 7L, "válida")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.editar(1L, null, "válida")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.marcarAtendida(null, 7L)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.marcarAtendida(1L, null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.marcarPendiente(null, 7L)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.marcarPendiente(1L, null)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.eliminar(null, 7L)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.eliminar(1L, null))
+        );
+        verifyNoInteractions(repository);
+    }
+
+    @Test
+    void operacionesPropietariasRechazanTodoNoEncontrada() {
+        when(repository.findOwned(99L, 7L)).thenReturn(null);
+        assertAll(
+            () -> assertThrows(IllegalArgumentException.class, () -> service.editar(99L, 7L, "válida")),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.marcarAtendida(99L, 7L)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.marcarPendiente(99L, 7L)),
+            () -> assertThrows(IllegalArgumentException.class, () -> service.eliminar(99L, 7L))
+        );
+    }
+
+    @Test
+    void marcarAtendidaNoGuardaSiYaEstabaAtendida() {
+        Todo todo = Todo.builder().id(11L).usuario(user).estado(TodoStatus.ATENDIDA).build();
+        when(repository.findOwned(11L, 7L)).thenReturn(todo);
+        service.marcarAtendida(11L, 7L);
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void marcarPendienteNoGuardaSiYaEstabaPendiente() {
+        Todo todo = Todo.builder().id(11L).usuario(user).estado(TodoStatus.PENDIENTE).build();
+        when(repository.findOwned(11L, 7L)).thenReturn(todo);
+        service.marcarPendiente(11L, 7L);
+        verify(repository, never()).save(any());
+    }
 }

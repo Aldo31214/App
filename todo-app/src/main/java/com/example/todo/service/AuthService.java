@@ -25,7 +25,6 @@ public class AuthService {
     public AuthService() {
         // Constructor requerido para la creación del proxy CDI.
     }
-    
 
     @Transactional
     public User register(String username, String nombre, String rawPassword) {
