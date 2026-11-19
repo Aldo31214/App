@@ -29,6 +29,7 @@ replay_pid*
 target/
 dist/
 nb-configuration.xml
+todo-app/nbproject/
 
 
 

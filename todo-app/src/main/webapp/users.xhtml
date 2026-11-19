@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Usuarios</title>
+        <h:outputStylesheet library="css" name="app.css"/>
+    </h:head>
+    <f:metadata><f:viewAction action="#{sessionController.requireLogin}" onPostback="false"/></f:metadata>
+    <h:body>
+        <h:form>
+            <div class="container">
+                <header class="topbar">
+                    <div><strong>TODO App</strong><span class="welcome">Hola, #{sessionController.currentUser.nombre}</span></div>
+                    <h:form><h:commandButton value="Cerrar sesión" action="#{sessionController.logout}" styleClass="link-button"/></h:form>
+                </header>
+                <main>
+                    <section class="card">
+                        <h2>Lista de usuarios</h2>
+                        
+                        <br/>
+                        
+                        <h:dataTable value="#{userController.users}" 
+                                     var="usr"
+                                     styleClass="todo-table completed-table" >
+                            <h:column >
+                                <f:facet name="header">User Name</f:facet>
+                                <h:outputText value="#{usr.username}"/>
+                            </h:column>
+                            <h:column >
+                                <f:facet name="header">Name</f:facet>
+                                <h:outputText value="#{usr.nombre}"/>
+                            </h:column>
+                            
+                            <h:column>
+                                <f:facet name="header">Fecha registro</f:facet>
+                                <h:outputText value="#{usr.fechaRegistro}"/>
+                            </h:column>
+                        </h:dataTable>
+                        
+                    </section>
+                </main>
+            </div>
+        </h:form>
+    </h:body>
+</html>

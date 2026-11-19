@@ -17,10 +17,10 @@ public class UserRepository {
     
     
     public List<User> findAll(){
-        //Query qry = em.createQuery("SELECT u FROM User u"); //JPQJ : Java Persistence Query Language
+        Query qry = em.createQuery("SELECT u FROM User u"); //JPQJ : Java Persistence Query Language
         
         //Query qrySql = em.createNativeQuery("SELECT * FROM usuarios u");
-        Query qry = em.createNamedQuery("User.findAll");
+        //Query qry = em.createNamedQuery("User.findAll");
         
         
         return qry.getResultList();
