@@ -1,39 +1,24 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:h="jakarta.faces.html"
-                xmlns:f="jakarta.faces.core">
-<f:view locale="#{localeController.locale}">
-<html>
-<h:head>
-    <title>#{msg['app.title']} - #{msg['register.title']}</title>
-    <h:outputStylesheet library="css" name="app.css"/>
-</h:head>
-<h:body>
-<div class="page-center">
-    <div class="card auth-card">
-        <h:form styleClass="language-form">
-            <h:outputLabel for="language" value="#{msg['language.label']}"/>
-            <h:selectOneMenu id="language" value="#{localeController.language}">
-                <f:selectItem itemValue="es" itemLabel="#{msg['language.spanish']}"/>
-                <f:selectItem itemValue="en" itemLabel="#{msg['language.english']}"/>
-                <f:selectItem itemValue="fr" itemLabel="#{msg['language.french']}"/>
-            </h:selectOneMenu>
-            <h:commandButton value="#{msg['language.apply']}" action="#{localeController.changeLanguage}" styleClass="small"/>
-        </h:form>
-        <h1>#{msg['register.title']}</h1>
-        <p class="muted">#{msg['register.security']}</p>
-        <h:form>
-            <h:messages styleClass="messages"/>
-            <div class="field"><h:outputLabel for="nombre" value="#{msg['register.name']}"/><h:inputText id="nombre" value="#{registerController.nombre}" required="true"/></div>
-            <div class="field"><h:outputLabel for="username" value="#{msg['register.username']}"/><h:inputText id="username" value="#{registerController.username}" required="true"/></div>
-            <div class="field"><h:outputLabel for="password" value="#{msg['register.password']}"/><h:inputSecret id="password" value="#{registerController.password}" required="true"/></div>
-            <div class="field"><h:outputLabel for="confirm" value="#{msg['register.confirm']}"/><h:inputSecret id="confirm" value="#{registerController.confirmPassword}" required="true"/></div>
-            <h:commandButton value="#{msg['register.submit']}" action="#{registerController.register}" styleClass="primary full"/>
-        </h:form>
-        <p class="auth-link"><h:link value="#{msg['register.back']}" outcome="login"/></p>
-    </div>
-</div>
-</h:body>
-</html>
-</f:view>
+                xmlns:f="jakarta.faces.core"
+                template="/WEB-INF/templates/base-template.xhtml">
+    <ui:define name="title">#{msg['register.title']}</ui:define>
+    <ui:define name="content">
+        <div class="page-center">
+            <div class="card auth-card">
+                <h1>#{msg['register.title']}</h1>
+                <p class="muted">#{msg['register.security']}</p>
+                <h:form>
+                    <h:messages styleClass="messages"/>
+                    <div class="field"><h:outputLabel for="nombre" value="#{msg['register.name']}"/><h:inputText id="nombre" value="#{registerController.nombre}" required="true"/></div>
+                    <div class="field"><h:outputLabel for="username" value="#{msg['register.username']}"/><h:inputText id="username" value="#{registerController.username}" required="true"/></div>
+                    <div class="field"><h:outputLabel for="password" value="#{msg['register.password']}"/><h:inputSecret id="password" value="#{registerController.password}" required="true"/></div>
+                    <div class="field"><h:outputLabel for="confirm" value="#{msg['register.confirm']}"/><h:inputSecret id="confirm" value="#{registerController.confirmPassword}" required="true"/></div>
+                    <h:commandButton value="#{msg['register.submit']}" action="#{registerController.register}" styleClass="primary full"/>
+                </h:form>
+                <p class="auth-link"><h:link value="#{msg['register.back']}" outcome="login"/></p>
+            </div>
+        </div>
+    </ui:define>
 </ui:composition>

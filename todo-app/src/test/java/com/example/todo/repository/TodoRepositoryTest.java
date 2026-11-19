@@ -21,13 +21,15 @@ class TodoRepositoryTest {
     @Mock TypedQuery<Todo> query;
     @InjectMocks TodoRepository repository;
 
-    @BeforeEach void setup() {
-        when(em.createQuery(anyString(), eq(Todo.class))).thenReturn(query);
-        when(query.setParameter(anyString(), any())).thenReturn(query);
-    }
+    //@BeforeEach void setup() {
+    //    when(em.createQuery(anyString(), eq(Todo.class))).thenReturn(query);
+    //    when(query.setParameter(anyString(), any())).thenReturn(query);
+    //}
 
     @Test void findByUserAndStatusReturnsResults() {
         List<Todo> expected = List.of(new Todo());
+        when(em.createQuery(anyString(), eq(Todo.class))).thenReturn(query);
+        when(query.setParameter(anyString(), any())).thenReturn(query);
         when(query.getResultList()).thenReturn(expected);
         assertSame(expected, repository.findByUserAndStatus(2L, TodoStatus.PENDIENTE));
         verify(query).setParameter("userId", 2L);
@@ -36,11 +38,15 @@ class TodoRepositoryTest {
 
     @Test void findOwnedReturnsFirstResult() {
         Todo expected = new Todo();
+        when(em.createQuery(anyString(), eq(Todo.class))).thenReturn(query);
+        when(query.setParameter(anyString(), any())).thenReturn(query);
         when(query.getResultStream()).thenReturn(Stream.of(expected));
         assertSame(expected, repository.findOwned(3L, 2L));
     }
 
     @Test void findOwnedReturnsNullWhenNoResult() {
+        when(em.createQuery(anyString(), eq(Todo.class))).thenReturn(query);
+        when(query.setParameter(anyString(), any())).thenReturn(query);
         when(query.getResultStream()).thenReturn(Stream.empty());
         assertNull(repository.findOwned(3L, 2L));
     }

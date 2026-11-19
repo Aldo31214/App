@@ -5,3 +5,12 @@
 .language-form select { max-width: 9rem; padding: .45rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; }
 .topbar-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .topbar-actions .language-form { margin-bottom: 0; }
+
+
+/* Facelets templates */
+.auth-template-shell { width: min(430px, 100%); }
+.auth-template-shell .auth-card { width: 100%; }
+.auth-template-shell > .template-language-form { justify-content: flex-end; margin-bottom: 1rem; }
+.template-language-bar { background: #fff; border-bottom: 1px solid #e4e8ef; }
+.template-language-inner { display: flex; justify-content: flex-end; padding-top: 12px; padding-bottom: 12px; }
+.template-language-inner .language-form { margin: 0; }
