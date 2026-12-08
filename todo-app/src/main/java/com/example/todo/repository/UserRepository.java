@@ -52,3 +52,4 @@ public class UserRepository {
         return em.merge(user);
     }
 }
+

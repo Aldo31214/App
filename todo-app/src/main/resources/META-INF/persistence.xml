@@ -5,6 +5,9 @@
              version="3.1">
     <persistence-unit name="todoPU" transaction-type="JTA">
         <jta-data-source>jdbc/TodoDS</jta-data-source>
+        <class>com.example.todo.entity.Producto</class>
+        <class>com.example.todo.entity.Pedido</class>
+        <class>com.example.todo.entity.DetallePedido</class>
         <class>com.example.todo.entity.User</class>
         <class>com.example.todo.entity.Todo</class>
         <properties>
