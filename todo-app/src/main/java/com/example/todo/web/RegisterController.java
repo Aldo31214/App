@@ -19,6 +19,7 @@ public class RegisterController {
 
     @Inject AuthService authService;
     @Inject SessionController sessionController;
+    @Inject TiendaController tiendaController;
 
     public String register() {
         if (password == null || !password.equals(confirmPassword)) {
@@ -29,6 +30,13 @@ public class RegisterController {
         try {
             var user = authService.register(username, nombre, password);
             sessionController.login(new SessionUser(user.getId(), user.getUsername(), user.getNombre()));
+
+            if (tiendaController != null) {
+                String destinoTienda = tiendaController.consumirDestinoPostLogin();
+                if (destinoTienda != null) {
+                    return destinoTienda;
+                }
+            }
             return "/todos?faces-redirect=true";
         } catch (IllegalArgumentException e) {
             log.warn("Registro rechazado: {}", e.getMessage());

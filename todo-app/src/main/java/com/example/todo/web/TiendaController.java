@@ -3,10 +3,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
+
+
 package com.example.todo.web;
 
 import com.example.todo.entity.Pedido;
 import com.example.todo.entity.Producto;
+import com.example.todo.entity.User;
 import com.example.todo.service.TiendaService;
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.SessionScoped;
@@ -72,6 +75,24 @@ public class TiendaController implements Serializable {
     // Carrito: productoId -> ItemCarrito
     private final Map<Long, ItemCarrito> carritoMap = new LinkedHashMap<>();
 
+    // Indica si el usuario intentó comprar sin sesión y debe regresar a la tienda
+    @Getter
+    @Setter
+    private boolean pendienteConfirmarCompra = false;
+
+    // Datos de entrega para confirmar el pedido
+    @Getter
+    @Setter
+    private String telefonoEntrega;
+
+    @Getter
+    @Setter
+    private String direccionEntrega;
+
+    @Getter
+    @Setter
+    private String notasEntrega;
+
     // Campos para alta de producto nuevo
     @Getter
     @Setter
@@ -134,6 +155,19 @@ public class TiendaController implements Serializable {
         refrescarCatalogo();
     }
 
+    public boolean isUsuarioAutenticado() {
+        return sessionController != null && sessionController.getCurrentUser() != null;
+    }
+
+    public String consumirDestinoPostLogin() {
+        if (this.pendienteConfirmarCompra && !carritoMap.isEmpty()) {
+            this.pendienteConfirmarCompra = false;
+            return "/tienda.xhtml?faces-redirect=true";
+        }
+        this.pendienteConfirmarCompra = false;
+        return null;
+    }
+
     public void refrescarCatalogo() {
         if (tiendaService == null) {
             return;
@@ -191,14 +225,15 @@ public class TiendaController implements Serializable {
         carritoMap.remove(item.getProducto().getId());
     }
 
-    public void comprar() {
-        if (sessionController == null || sessionController.getCurrentUser() == null) {
-            addError("Debes iniciar sesión para realizar la compra.");
-            return;
-        }
+    public String comprar() {
         if (carritoMap.isEmpty()) {
             addError("El carrito está vacío.");
-            return;
+            return null;
+        }
+        if (!isUsuarioAutenticado()) {
+            this.pendienteConfirmarCompra = true;
+            addError("Inicia sesión o regístrate para confirmar tu compra. Tu carrito se conserva.");
+            return "/login.xhtml?faces-redirect=true";
         }
 
         Map<Long, Integer> cantidades = new LinkedHashMap<>();
@@ -208,18 +243,22 @@ public class TiendaController implements Serializable {
 
         try {
             SessionUser current = sessionController.getCurrentUser();
-            // Construye User con el id de sesión para delegar la carga gestionada al servicio
-            var usuarioRef = new com.example.todo.entity.User();
+            User usuarioRef = new User();
             usuarioRef.setId(current.getId());
 
             Pedido pedido = tiendaService.realizarPedido(usuarioRef, cantidades);
             carritoMap.clear();
+            this.pendienteConfirmarCompra = false;
+            this.telefonoEntrega = null;
+            this.direccionEntrega = null;
+            this.notasEntrega = null;
             refrescarCatalogo();
             addInfo("Compra registrada con éxito. Folio #" + pedido.getId());
         } catch (IllegalArgumentException ex) {
             log.warn("Error al procesar pedido: {}", ex.getMessage());
             addError(ex.getMessage());
         }
+        return null;
     }
 
     public void crearProducto() {

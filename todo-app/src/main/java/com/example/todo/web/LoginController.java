@@ -20,6 +20,7 @@ public class LoginController {
 
     @Inject AuthService authService;
     @Inject SessionController sessionController;
+    @Inject TiendaController tiendaController;
 
     public String login() {
         Optional<User> authenticated = authService.authenticate(username, password);
@@ -30,6 +31,13 @@ public class LoginController {
         }
         User user = authenticated.get();
         sessionController.login(new SessionUser(user.getId(), user.getUsername(), user.getNombre()));
+
+        if (tiendaController != null) {
+            String destinoTienda = tiendaController.consumirDestinoPostLogin();
+            if (destinoTienda != null) {
+                return destinoTienda;
+            }
+        }
         return "/todos?faces-redirect=true";
     }
 
