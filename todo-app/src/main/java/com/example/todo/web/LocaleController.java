@@ -32,14 +32,19 @@ public class LocaleController implements Serializable {
     }
 
     public Locale getLocale() {
-        return SUPPORTED.get(language);
+        return SUPPORTED.getOrDefault(language, Locale.forLanguageTag("es"));
     }
 
     /** Applies the selected locale and reloads the current view. */
     public String changeLanguage() {
         FacesContext context = FacesContext.getCurrentInstance();
-        context.getViewRoot().setLocale(getLocale());
-        String viewId = context.getViewRoot().getViewId();
-        return viewId + "?faces-redirect=true";
+        if (context != null && context.getViewRoot() != null) {
+            context.getViewRoot().setLocale(getLocale());
+            String viewId = context.getViewRoot().getViewId();
+            if (viewId != null) {
+                return viewId + "?faces-redirect=true";
+            }
+        }
+        return null;
     }
 }

@@ -33,9 +33,12 @@ import java.util.Map;
 @Slf4j
 public class TiendaController implements Serializable {
 
+    private static final long serialVersionUID = 1L;
+
     @Getter
     @Setter
     public static class ItemCarrito implements Serializable {
+        private static final long serialVersionUID = 1L;
         private Producto producto;
         private int cantidad;
 
@@ -72,15 +75,16 @@ public class TiendaController implements Serializable {
     @Setter
     private String busqueda = "";
 
-    // Carrito: productoId -> ItemCarrito
     private final Map<Long, ItemCarrito> carritoMap = new LinkedHashMap<>();
 
-    // Indica si el usuario intentó comprar sin sesión y debe regresar a la tienda
     @Getter
     @Setter
     private boolean pendienteConfirmarCompra = false;
 
-    // Datos de entrega para confirmar el pedido
+    @Getter
+    @Setter
+    private boolean volverATiendaTrasLogin = false;
+
     @Getter
     @Setter
     private String telefonoEntrega;
@@ -93,7 +97,6 @@ public class TiendaController implements Serializable {
     @Setter
     private String notasEntrega;
 
-    // Campos para alta de producto nuevo
     @Getter
     @Setter
     private String nuevoSku;
@@ -118,7 +121,6 @@ public class TiendaController implements Serializable {
     @Setter
     private Integer nuevoStock;
 
-    // Campos para edición inline de producto existente
     @Getter
     private Long editandoId;
 
@@ -159,12 +161,23 @@ public class TiendaController implements Serializable {
         return sessionController != null && sessionController.getCurrentUser() != null;
     }
 
+    public String irALoginDesdeTienda() {
+        this.volverATiendaTrasLogin = true;
+        return "/login.xhtml?faces-redirect=true";
+    }
+
+    public String irARegistroDesdeTienda() {
+        this.volverATiendaTrasLogin = true;
+        return "/register.xhtml?faces-redirect=true";
+    }
+
     public String consumirDestinoPostLogin() {
-        if (this.pendienteConfirmarCompra && !carritoMap.isEmpty()) {
-            this.pendienteConfirmarCompra = false;
+        boolean regresar = this.volverATiendaTrasLogin || (this.pendienteConfirmarCompra && !carritoMap.isEmpty());
+        this.volverATiendaTrasLogin = false;
+        this.pendienteConfirmarCompra = false;
+        if (regresar) {
             return "/tienda.xhtml?faces-redirect=true";
         }
-        this.pendienteConfirmarCompra = false;
         return null;
     }
 
@@ -249,6 +262,7 @@ public class TiendaController implements Serializable {
             Pedido pedido = tiendaService.realizarPedido(usuarioRef, cantidades);
             carritoMap.clear();
             this.pendienteConfirmarCompra = false;
+            this.volverATiendaTrasLogin = false;
             this.telefonoEntrega = null;
             this.direccionEntrega = null;
             this.notasEntrega = null;

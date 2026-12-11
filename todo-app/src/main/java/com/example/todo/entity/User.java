@@ -23,6 +23,10 @@ public class User implements Serializable {
     @Column(name = "nombre", nullable = false, length = 120)
     private String nombre;
 
+    @Builder.Default
+    @Column(name = "rol", nullable = false, length = 20)
+    private String rol = "COMPRADOR";
+
     @Column(name = "fecha_registro", nullable = false, updatable = false)
     private LocalDateTime fechaRegistro;
 
@@ -30,6 +34,11 @@ public class User implements Serializable {
     void prePersist() {
         if (fechaRegistro == null) {
             fechaRegistro = LocalDateTime.now();
+        }
+        if (rol == null || rol.isBlank()) {
+            rol = "COMPRADOR";
+        } else {
+            rol = rol.trim().toUpperCase();
         }
     }
 }

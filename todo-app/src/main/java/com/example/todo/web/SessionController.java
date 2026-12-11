@@ -22,6 +22,14 @@ public class SessionController implements Serializable {
         return currentUser != null;
     }
 
+    public boolean isVendedor() {
+        return currentUser != null && "VENDEDOR".equalsIgnoreCase(currentUser.getRol());
+    }
+
+    public boolean isComprador() {
+        return currentUser != null && "COMPRADOR".equalsIgnoreCase(currentUser.getRol());
+    }
+
     public void login(SessionUser user) {
         this.currentUser = user;
     }

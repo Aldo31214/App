@@ -28,18 +28,38 @@ public class AuthService {
 
     @Transactional
     public User register(String username, String nombre, String rawPassword) {
+        return register(username, nombre, rawPassword, "COMPRADOR");
+    }
+
+    @Transactional
+    public User register(String username, String nombre, String rawPassword, String rol) {
 
         String normalized = username == null
                 ? ""
                 : username.trim().toLowerCase();
 
-        if (normalized.isBlank()
-                || nombre == null
-                || nombre.isBlank()
-                || rawPassword == null
-                || rawPassword.length() < 8) {
+        String normalizedRol = (rol == null || rol.isBlank())
+                ? "COMPRADOR"
+                : rol.trim().toUpperCase();
 
-            throw new IllegalArgumentException("Datos de registro inválidos.");
+        if (!"COMPRADOR".equals(normalizedRol) && !"VENDEDOR".equals(normalizedRol)) {
+            throw new IllegalArgumentException("Tipo de cuenta inválido.");
+        }
+
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Ingrese su nombre.");
+        }
+
+        if (normalized.isBlank()) {
+            throw new IllegalArgumentException("Ingrese un nombre de usuario.");
+        }
+
+        if (rawPassword == null || rawPassword.isBlank()) {
+            throw new IllegalArgumentException("Ingrese una contraseña.");
+        }
+
+        if (rawPassword.length() < 8) {
+            throw new IllegalArgumentException("Ingrese una contraseña mayor o igual a 8 caracteres.");
         }
 
         if (userRepository.findByUsername(normalized).isPresent()) {
@@ -50,11 +70,12 @@ public class AuthService {
                 .username(normalized)
                 .nombre(nombre.trim())
                 .passwordHash(passwordService.hash(rawPassword))
+                .rol(normalizedRol)
                 .build();
 
         userRepository.save(user);
 
-        log.info("Usuario registrado: {}", normalized);
+        log.info("Usuario registrado: {} con rol {}", normalized, normalizedRol);
 
         return user;
     }

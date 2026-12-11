@@ -17,8 +17,8 @@ class RegisterControllerTest {
 
     @Test void registerSuccessCreatesSessionAndRedirects() throws Exception {
         AuthService auth = mock(AuthService.class);
-        when(auth.register("ana", "Ana", "password1"))
-                .thenReturn(User.builder().id(4L).username("ana").nombre("Ana").build());
+        when(auth.register("ana", "Ana", "password1", "COMPRADOR"))
+                .thenReturn(User.builder().id(4L).username("ana").nombre("Ana").rol("COMPRADOR").build());
         SessionController session = new SessionController();
         RegisterController c = new RegisterController();
         inject(c, "authService", auth); inject(c, "sessionController", session);
@@ -26,6 +26,7 @@ class RegisterControllerTest {
         c.setPassword("password1"); c.setConfirmPassword("password1");
         assertEquals("/todos?faces-redirect=true", c.register());
         assertTrue(session.isAuthenticated());
+        assertEquals("COMPRADOR", session.getCurrentUser().getRol());
     }
 
     @Test void registerRejectsNullOrDifferentPasswords() {
@@ -41,7 +42,7 @@ class RegisterControllerTest {
 
     @Test void registerHandlesBusinessValidationError() throws Exception {
         AuthService auth = mock(AuthService.class);
-        when(auth.register("ana", "Ana", "password1"))
+        when(auth.register("ana", "Ana", "password1", "COMPRADOR"))
                 .thenThrow(new IllegalArgumentException("Datos inválidos"));
         FacesContext faces = mock(FacesContext.class);
         try (MockedStatic<FacesContext> mocked = mockStatic(FacesContext.class)) {
@@ -57,8 +58,9 @@ class RegisterControllerTest {
 
     @Test void beanPropertiesCanBeReadAndWritten() {
         RegisterController c = new RegisterController();
-        c.setUsername("u"); c.setNombre("n"); c.setPassword("p"); c.setConfirmPassword("p");
+        c.setUsername("u"); c.setNombre("n"); c.setPassword("p"); c.setConfirmPassword("p"); c.setRol("VENDEDOR");
         assertAll(() -> assertEquals("u", c.getUsername()), () -> assertEquals("n", c.getNombre()),
-                () -> assertEquals("p", c.getPassword()), () -> assertEquals("p", c.getConfirmPassword()));
+                () -> assertEquals("p", c.getPassword()), () -> assertEquals("p", c.getConfirmPassword()),
+                () -> assertEquals("VENDEDOR", c.getRol()));
     }
 }

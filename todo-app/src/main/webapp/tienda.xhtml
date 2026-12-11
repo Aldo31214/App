@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit this template
--->
-
-
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:h="jakarta.faces.html"
@@ -25,6 +19,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                 justify-content: space-between;
                 align-items: center;
                 gap: 16px;
+                flex-wrap: wrap;
             }
             .store-hero h1 {
                 margin: 0 0 6px 0;
@@ -36,7 +31,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
             }
             .product-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
                 gap: 18px;
                 margin-top: 16px;
             }
@@ -44,23 +39,24 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                 position: relative;
                 background: #ffffff;
                 border: 1px solid #e2e8f0;
-                border-radius: 8px;
-                padding: 14px;
+                border-radius: 10px;
+                padding: 16px;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
-                gap: 10px;
+                gap: 12px;
                 transition: transform 0.15s ease, box-shadow 0.15s ease;
             }
             .product-card:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
             }
             .product-badges {
                 display: flex;
                 gap: 6px;
                 flex-wrap: wrap;
                 min-height: 22px;
+                margin-bottom: 8px;
             }
             .tag-new {
                 background: #0ea5e9;
@@ -68,7 +64,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                 font-size: 0.72rem;
                 font-weight: 700;
                 padding: 2px 8px;
-                border-radius: 4px;
+                border-radius: 999px;
                 text-transform: uppercase;
             }
             .tag-out {
@@ -77,31 +73,35 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                 font-size: 0.72rem;
                 font-weight: 700;
                 padding: 2px 8px;
-                border-radius: 4px;
+                border-radius: 999px;
                 text-transform: uppercase;
             }
             .product-thumb {
-                height: 120px;
+                height: 115px;
                 background: #f8fafc;
-                border-radius: 6px;
+                border: 1px solid #f1f5f9;
+                border-radius: 8px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 color: #334155;
                 font-weight: 600;
-                font-size: 0.9rem;
+                font-size: 0.88rem;
                 text-align: center;
-                padding: 8px;
+                padding: 10px;
+                margin-bottom: 10px;
             }
             .product-title {
                 font-weight: 600;
                 color: #0f172a;
-                margin: 0;
-                font-size: 0.98rem;
+                margin: 0 0 4px 0;
+                font-size: 1rem;
+                line-height: 1.3;
             }
             .product-cat {
-                font-size: 0.8rem;
+                font-size: 0.82rem;
                 color: #64748b;
+                margin-bottom: 6px;
             }
             .product-price {
                 font-size: 1.15rem;
@@ -112,7 +112,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                 display: flex;
                 flex-wrap: wrap;
                 gap: 6px;
-                margin-top: 6px;
+                margin-top: auto;
+                padding-top: 8px;
+                border-top: 1px solid #f1f5f9;
             }
             .inline-edit-box {
                 display: flex;
@@ -123,6 +125,17 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                 margin-top: 16px;
                 padding-top: 14px;
                 border-top: 1px solid #e2e8f0;
+            }
+            @media (max-width: 640px) {
+                .store-hero {
+                    padding: 18px;
+                }
+                .store-hero h1 {
+                    font-size: 1.3rem;
+                }
+                .product-grid {
+                    grid-template-columns: 1fr;
+                }
             }
         </style>
 
@@ -135,17 +148,24 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                             <h:outputFormat value="#{msg['todos.welcome']}">
                                 <f:param value="#{sessionController.currentUser.nombre}"/>
                             </h:outputFormat>
+                            (#{sessionController.currentUser.rol})
                         </span>
                     </h:panelGroup>
                 </div>
                 <div class="topbar-actions">
                     <h:form>
                         <h:panelGroup rendered="#{tiendaController.usuarioAutenticado}">
-                            <h:commandButton value="#{msg['todos.logout']}" action="#{sessionController.logout}" styleClass="link-button"/>
+                            <h:commandButton value="#{msg['todos.logout']}"
+                                             action="#{sessionController.logout}"
+                                             styleClass="link-button"/>
                         </h:panelGroup>
                         <h:panelGroup rendered="#{not tiendaController.usuarioAutenticado}">
-                            <h:link outcome="/login.xhtml" value="Iniciar sesión" styleClass="small"/>
-                            <h:link outcome="/register.xhtml" value="Registrarse" styleClass="small"/>
+                            <h:commandButton value="Iniciar sesión"
+                                             action="#{tiendaController.irALoginDesdeTienda}"
+                                             styleClass="link-button"/>
+                            <h:commandButton value="Registrarse"
+                                             action="#{tiendaController.irARegistroDesdeTienda}"
+                                             styleClass="link-button"/>
                         </h:panelGroup>
                     </h:form>
                 </div>
@@ -164,7 +184,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
 
                 <section class="card">
                     <h:form id="messagesForm">
-                        <h:messages styleClass="messages"/>
+                        <h:messages id="storeMessages" styleClass="messages" showSummary="true" showDetail="false"/>
                     </h:form>
                 </section>
 
@@ -203,17 +223,19 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                                                 <span>#{prod.sku}<br/>#{prod.categoria}</span>
                                             </div>
 
-                                            <h:panelGroup rendered="#{tiendaController.editandoId ne prod.id}">
+                                            <h:panelGroup rendered="#{tiendaController.editandoId ne prod.id or not sessionController.vendedor}">
                                                 <p class="product-title">#{prod.nombre}</p>
                                                 <div class="product-cat">#{msg['product.stock']}: #{prod.stock}</div>
                                                 <div class="product-price">
                                                     <h:outputText value="#{prod.precio}">
-                                                        <f:convertNumber type="currency" locale="#{localeController.locale}"/>
+                                                        <f:convertNumber type="currency"
+                                                                         currencySymbol="$"
+                                                                         locale="#{localeController.locale}"/>
                                                     </h:outputText>
                                                 </div>
                                             </h:panelGroup>
 
-                                            <h:panelGroup rendered="#{tiendaController.editandoId eq prod.id}">
+                                            <h:panelGroup rendered="#{tiendaController.editandoId eq prod.id and sessionController.vendedor}">
                                                 <div class="inline-edit-box">
                                                     <h:inputText value="#{tiendaController.skuEdicion}" maxlength="40"/>
                                                     <h:inputText value="#{tiendaController.nombreEdicion}" maxlength="150"/>
@@ -225,20 +247,23 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                                         </div>
 
                                         <div class="product-actions">
-                                            <h:panelGroup rendered="#{tiendaController.editandoId ne prod.id}">
+                                            <h:panelGroup rendered="#{tiendaController.editandoId ne prod.id or not sessionController.vendedor}">
                                                 <h:commandButton value="#{msg['store.addToCart']}"
                                                                  action="#{tiendaController.agregarAlCarrito(prod)}"
                                                                  disabled="#{prod.stock le 0}"
                                                                  styleClass="small primary"/>
-                                                <h:commandButton value="#{msg['todos.edit']}"
-                                                                 action="#{tiendaController.iniciarEdicion(prod)}"
-                                                                 styleClass="small"/>
-                                                <h:commandButton value="#{msg['todos.delete']}"
-                                                                 action="#{tiendaController.eliminarProducto(prod)}"
-                                                                 styleClass="small danger"
-                                                                 onclick="return confirm('#{msg['product.confirmDelete']}');"/>
+                                                <h:panelGroup rendered="#{sessionController.vendedor}">
+                                                    <h:commandButton value="#{msg['todos.edit']}"
+                                                                     action="#{tiendaController.iniciarEdicion(prod)}"
+                                                                     styleClass="small"/>
+                                                    <h:commandButton value="#{msg['todos.delete']}"
+                                                                     action="#{tiendaController.eliminarProducto(prod)}"
+                                                                     styleClass="small danger"
+                                                                     onclick="return confirm('#{msg['product.confirmDelete']}');"/>
+                                                </h:panelGroup>
                                             </h:panelGroup>
-                                            <h:panelGroup rendered="#{tiendaController.editandoId eq prod.id}">
+
+                                            <h:panelGroup rendered="#{tiendaController.editandoId eq prod.id and sessionController.vendedor}">
                                                 <h:commandButton value="#{msg['todos.save']}"
                                                                  action="#{tiendaController.guardarEdicion}"
                                                                  styleClass="small primary"/>
@@ -279,7 +304,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                             <h:column>
                                 <f:facet name="header">#{msg['cart.subtotal']}</f:facet>
                                 <h:outputText value="#{item.subtotal}">
-                                    <f:convertNumber type="currency" locale="#{localeController.locale}"/>
+                                    <f:convertNumber type="currency"
+                                                     currencySymbol="$"
+                                                     locale="#{localeController.locale}"/>
                                 </h:outputText>
                             </h:column>
                             <h:column>
@@ -294,7 +321,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                             <p>
                                 <strong>#{msg['cart.total']}: </strong>
                                 <h:outputText value="#{tiendaController.totalCarrito}">
-                                    <f:convertNumber type="currency" locale="#{localeController.locale}"/>
+                                    <f:convertNumber type="currency"
+                                                     currencySymbol="$"
+                                                     locale="#{localeController.locale}"/>
                                 </h:outputText>
                             </p>
 
@@ -328,38 +357,62 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                     </h:form>
                 </section>
 
-                <section class="card">
-                    <h2>#{msg['product.new']}</h2>
-                    <h:form id="newProductForm">
-                        <div class="field">
-                            <h:outputLabel for="sku" value="#{msg['product.sku']}"/>
-                            <h:inputText id="sku" value="#{tiendaController.nuevoSku}" maxlength="40" required="true"/>
-                        </div>
-                        <div class="field">
-                            <h:outputLabel for="nombre" value="#{msg['product.name']}"/>
-                            <h:inputText id="nombre" value="#{tiendaController.nuevoNombre}" maxlength="150" required="true"/>
-                        </div>
-                        <div class="field">
-                            <h:outputLabel for="categoria" value="#{msg['product.category']}"/>
-                            <h:inputText id="categoria" value="#{tiendaController.nuevaCategoria}" maxlength="80" required="true"/>
-                        </div>
-                        <div class="field">
-                            <h:outputLabel for="descripcion" value="#{msg['todos.description']}"/>
-                            <h:inputText id="descripcion" value="#{tiendaController.nuevaDescripcion}" maxlength="500"/>
-                        </div>
-                        <div class="field">
-                            <h:outputLabel for="precio" value="#{msg['product.price']}"/>
-                            <h:inputText id="precio" value="#{tiendaController.nuevoPrecio}" required="true"/>
-                        </div>
-                        <div class="field">
-                            <h:outputLabel for="stock" value="#{msg['product.stock']}"/>
-                            <h:inputText id="stock" value="#{tiendaController.nuevoStock}" required="true"/>
-                        </div>
-                        <h:commandButton value="#{msg['todos.add']}"
-                                         action="#{tiendaController.crearProducto}"
-                                         styleClass="primary"/>
-                    </h:form>
-                </section>
+                <h:panelGroup rendered="#{sessionController.vendedor}">
+                    <section class="card">
+                        <h2>#{msg['product.new']}</h2>
+                        <h:form id="newProductForm">
+                            <div class="field">
+                                <h:outputLabel for="sku" value="#{msg['product.sku']}"/>
+                                <h:inputText id="sku"
+                                             value="#{tiendaController.nuevoSku}"
+                                             maxlength="40"
+                                             required="true"
+                                             requiredMessage="Ingresa el SKU del producto."/>
+                            </div>
+                            <div class="field">
+                                <h:outputLabel for="nombre" value="#{msg['product.name']}"/>
+                                <h:inputText id="nombre"
+                                             value="#{tiendaController.nuevoNombre}"
+                                             maxlength="150"
+                                             required="true"
+                                             requiredMessage="Ingresa el nombre del producto."/>
+                            </div>
+                            <div class="field">
+                                <h:outputLabel for="categoria" value="#{msg['product.category']}"/>
+                                <h:inputText id="categoria"
+                                             value="#{tiendaController.nuevaCategoria}"
+                                             maxlength="80"
+                                             required="true"
+                                             requiredMessage="Ingresa la categoría del producto."/>
+                            </div>
+                            <div class="field">
+                                <h:outputLabel for="descripcion" value="#{msg['todos.description']}"/>
+                                <h:inputText id="descripcion"
+                                             value="#{tiendaController.nuevaDescripcion}"
+                                             maxlength="500"/>
+                            </div>
+                            <div class="field">
+                                <h:outputLabel for="precio" value="#{msg['product.price']}"/>
+                                <h:inputText id="precio"
+                                             value="#{tiendaController.nuevoPrecio}"
+                                             required="true"
+                                             requiredMessage="Ingresa el precio del producto."
+                                             converterMessage="Ingresa un precio numérico válido."/>
+                            </div>
+                            <div class="field">
+                                <h:outputLabel for="stock" value="#{msg['product.stock']}"/>
+                                <h:inputText id="stock"
+                                             value="#{tiendaController.nuevoStock}"
+                                             required="true"
+                                             requiredMessage="Ingresa el stock del producto."
+                                             converterMessage="Ingresa un stock entero válido."/>
+                            </div>
+                            <h:commandButton value="#{msg['todos.add']}"
+                                             action="#{tiendaController.crearProducto}"
+                                             styleClass="primary"/>
+                        </h:form>
+                    </section>
+                </h:panelGroup>
             </main>
         </div>
     </ui:define>

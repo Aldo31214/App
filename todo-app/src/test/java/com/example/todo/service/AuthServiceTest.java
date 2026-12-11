@@ -74,6 +74,13 @@ class AuthServiceTest {
             () -> assertThrows(IllegalArgumentException.class, () -> service.register("ana", "Nombre", null)),
             () -> assertThrows(IllegalArgumentException.class, () -> service.register("ana", "Nombre", "1234567"))
         );
+
+        IllegalArgumentException exCorta = assertThrows(
+                IllegalArgumentException.class,
+                () -> service.register("ana", "Nombre", "1234567")
+        );
+        assertEquals("Ingrese una contraseña mayor o igual a 8 caracteres.", exCorta.getMessage());
+
         verifyNoInteractions(repository, passwordService);
     }
 

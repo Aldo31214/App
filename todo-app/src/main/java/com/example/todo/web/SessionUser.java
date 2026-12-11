@@ -9,14 +9,21 @@ public class SessionUser implements Serializable {
     private Long id;
     private String username;
     private String nombre;
+    private String rol;
 
     public SessionUser() {
+        this.rol = "COMPRADOR";
     }
 
     public SessionUser(Long id, String username, String nombre) {
+        this(id, username, nombre, "COMPRADOR");
+    }
+
+    public SessionUser(Long id, String username, String nombre, String rol) {
         this.id = id;
         this.username = username;
         this.nombre = nombre;
+        this.rol = (rol == null || rol.isBlank()) ? "COMPRADOR" : rol.trim().toUpperCase();
     }
 
     public Long getId() {
@@ -41,5 +48,13 @@ public class SessionUser implements Serializable {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = (rol == null || rol.isBlank()) ? "COMPRADOR" : rol.trim().toUpperCase();
     }
 }
