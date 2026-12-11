@@ -12,6 +12,7 @@ import jakarta.persistence.PersistenceContext;
 
 import java.util.List;
 
+
 @ApplicationScoped
 public class ProductoRepository {
 
