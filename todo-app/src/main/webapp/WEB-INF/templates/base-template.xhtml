@@ -1,9 +1,10 @@
+<!DOCTYPE html>
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:ui="jakarta.faces.facelets"
                 xmlns:h="jakarta.faces.html"
                 xmlns:f="jakarta.faces.core">
     <f:view locale="#{localeController.locale}">
-        <html lang="#{localeController.language}">
+        <html lang="#{localeController.language}" xml:lang="#{localeController.language}">
             <h:head>
                 <title>#{msg['app.title']} - <ui:insert name="title"/></title>
                 <h:outputStylesheet library="css" name="app.css"/>
